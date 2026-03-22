@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Survivors - Play Free Online | Survive the Monster Horde</title>
+    <meta name="description" content="Play Monster Survivors online for free! Fight endless waves of monsters, collect power-ups, and survive as long as you can in this exciting action survival game.">
+    <link rel="canonical" href="https://monster-survivors-game.pages.dev/">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 2px solid #e94560;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: #e94560; }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: #a0a0a0;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: #e94560; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        h1 span { color: #e94560; }
+
+        .hero p {
+            font-size: 18px;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+        }
+
+        .game-wrapper {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #222;
+            box-shadow: 0 0 30px rgba(233, 69, 96, 0.15);
+        }
+
+        .game-wrapper iframe {
+            width: 100%;
+            height: 550px;
+            border: none;
+            display: block;
+        }
+
+        .game-controls {
+            background: #1a1a1a;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .game-controls span {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .fullscreen-btn {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .fullscreen-btn:hover { background: #c73652; }
+
+        .section {
+            padding: 40px 0;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .section p, .section li {
+            font-size: 16px;
+            color: #b0b0b0;
+            margin-bottom: 12px;
+        }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section ul li {
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .section ul li::before {
+            content: "⚔️";
+            position: absolute;
+            left: 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 25px;
+            transition: border-color 0.3s;
+        }
+
+        .feature-card:hover { border-color: #e94560; }
+
+        .feature-card h3 {
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #888;
+            margin: 0;
+        }
+
+        .faq-item {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 16px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover { background: #1a1a1a; }
+
+        .faq-question::after {
+            content: "+";
+            font-size: 20px;
+            color: #e94560;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer p {
+            padding: 0 20px 16px;
+            color: #888;
+            font-size: 15px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        footer {
+            background: #0d0d0d;
+            border-top: 1px solid #1a1a1a;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #555;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 26px; }
+            h2 { font-size: 22px; }
+            .hero p { font-size: 16px; }
+            .game-wrapper iframe { height: 350px; }
+            .logo { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="/" class="logo">Monster <span>Survivors</span></a>
+        <nav>
+            <a href="#play">Play Now</a>
+            <a href="#about">About</a>
+            <a href="#how-to-play">How to Play</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="hero" id="play">
+        <h1>Play <span>Monster Survivors</span> Online Free</h1>
+        <p>Fight endless waves of monsters, collect power-ups, level up your hero, and survive as long as you can!</p>
+    </section>
+
+    <div class="game-wrapper">
+        <iframe 
+            id="game-frame"
+            src="https://cloud.onlinegames.io/games/2025/unity/monster-survivors/index-og.html" 
+            allowfullscreen
+            loading="lazy"
+            title="Play Monster Survivors Online">
+        </iframe>
+        <div class="game-controls">
+            <span>Use WASD or Arrow Keys to move | Mouse to aim</span>
+            <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+        </div>
+    </div>
+
+    <section class="section" id="about">
+        <h2>What Is Monster Survivors?</h2>
+        <p>Monster Survivors is an exciting action survival game where you fight against endless waves of monsters. Your goal is simple: survive as long as possible while collecting experience points, leveling up, and choosing powerful upgrades to strengthen your character.</p>
+        <p>Inspired by the popular Vampire Survivors genre, Monster Survivors brings fast-paced combat and roguelike progression to your browser. No download required — just click and play instantly.</p>
+    </section>
+
+    <section class="section" id="how-to-play">
+        <h2>How to Play Monster Survivors</h2>
+        <ul>
+            <li>Use WASD or Arrow Keys to move your character around the map</li>
+            <li>Your character attacks automatically — focus on positioning and dodging</li>
+            <li>Collect experience gems dropped by defeated monsters to level up</li>
+            <li>Choose new weapons and upgrades each time you level up</li>
+            <li>Survive as many waves as possible to achieve a high score</li>
+            <li>Combine different weapons and power-ups for powerful synergies</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>Monster Survivors Game Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>🎮 Instant Browser Play</h3>
+                <p>No download or installation needed. Play Monster Survivors directly in your web browser on any device.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚔️ Endless Survival Action</h3>
+                <p>Face waves of increasingly difficult monsters. How long can you survive the monster horde?</p>
+            </div>
+            <div class="feature-card">
+                <h3>📈 Roguelike Progression</h3>
+                <p>Level up during each run and choose from a variety of weapons, abilities, and power-ups.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏆 High Score Challenge</h3>
+                <p>Challenge yourself to survive longer each time. Compare your best survival time with friends.</p>
+            </div>
+            <div class="feature-card">
+                <h3>💡 Strategic Upgrades</h3>
+                <p>Pick the right combination of upgrades to create devastating weapon synergies and dominate the battlefield.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📱 Mobile Friendly</h3>
+                <p>Optimized for both desktop and mobile devices. Play anywhere, anytime with responsive controls.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Tips and Strategies for Monster Survivors</h2>
+        <p>Want to survive longer in Monster Survivors? Here are some proven strategies from experienced players:</p>
+        <ul>
+            <li>Keep moving at all times — standing still is the fastest way to get overwhelmed by monsters</li>
+            <li>Prioritize area-of-effect weapons in early levels to handle large groups of enemies efficiently</li>
+            <li>Collect experience gems quickly before they disappear to maintain your leveling pace</li>
+            <li>Learn monster spawn patterns to predict where the next wave will come from</li>
+            <li>Balance offensive and defensive upgrades for the best survival chances</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>Why Play Monster Survivors Online?</h2>
+        <p>Monster Survivors stands out among browser-based survival games for several reasons. The game delivers a smooth, lag-free experience directly in your browser without requiring any downloads or plugins. Whether you are on a quick break at work or looking for extended gaming sessions at home, Monster Survivors adapts to your schedule with its pick-up-and-play design.</p>
+        <p>The roguelike elements ensure that no two runs are the same. Each playthrough offers different upgrade paths and weapon combinations, keeping the gameplay fresh and engaging. The increasing difficulty curve provides a satisfying challenge that rewards skill improvement over time.</p>
+    </section>
+
+    <section class="section" id="faq">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">Is Monster Survivors free to play?</div>
+            <div class="faq-answer"><p>Yes, Monster Survivors is completely free to play in your web browser. No registration, no download, and no hidden fees required.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">Can I play Monster Survivors on my phone?</div>
+            <div class="faq-answer"><p>Yes, Monster Survivors works on mobile devices. Simply open this page in your mobile browser and start playing. The game adapts to touchscreen controls automatically.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">Do I need to download anything to play?</div>
+            <div class="faq-answer"><p>No downloads are needed. Monster Survivors runs entirely in your web browser using HTML5 technology. Just click play and enjoy.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">What type of game is Monster Survivors?</div>
+            <div class="faq-answer"><p>Monster Survivors is an action survival roguelike game. You fight waves of monsters, collect upgrades, and try to survive as long as possible. It is inspired by the Vampire Survivors genre.</p></div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">How do I get a high score in Monster Survivors?</div>
+            <div class="faq-answer"><p>Focus on constant movement, prioritize area damage weapons early on, and choose upgrade synergies that complement each other. Practice makes perfect in survival games.</p></div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Monster Survivors Online. All game content belongs to their respective owners.</p>
+        <p style="margin-top: 8px;"><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Contact</a></p>
+    </div>
+</footer>
+
+<script>
+    function toggleFullscreen() {
+        const iframe = document.getElementById('game-frame');
+        if (iframe.requestFullscreen) {
+            iframe.requestFullscreen();
+        } else if (iframe.webkitRequestFullscreen) {
+            iframe.webkitRequestFullscreen();
+        } else if (iframe.msRequestFullscreen) {
+            iframe.msRequestFullscreen();
+        }
+    }
+
+    function toggleFaq(element) {
+        const item = element.parentElement;
+        item.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
